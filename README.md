@@ -8,7 +8,9 @@
 
 Цей репозиторій містить AI-агента Build Engineer для GitHub Copilot у VS Code, його skills, prompt commands і документацію. Агент створює кросплатформний Java 21 Maven-проєкт із JUnit 5: клас `App` виводить `Hello World`, `Calculator` додає числа, а `BasicAddition` перевіряє додавання. Maven створює виконуваний `target/hello.jar`, який запускається як `java -jar target/hello.jar`.
 
-**Програмний Java-проєкт ще не створений.** Створи його, запустивши `/init` в Copilot Chat після вибору агента Build Engineer.
+## Java-проєкт
+
+Використовуються Java 21 та Maven. Для компіляції виконай `mvn -B clean verify`; після складання запусти застосунок командою `java -jar target/hello.jar`.
 
 ## Запуск агента
 
