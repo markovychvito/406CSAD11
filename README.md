@@ -16,4 +16,6 @@
 
 Відкрий репозиторій у VS Code, обери **Build Engineer** у Copilot Chat і введи `/init`. Оркестратор послідовно перевірить Git, створить структуру, налаштує build і GitHub Actions та виконає фінальні перевірки. Деталі й локальні команди: [docs/usage.md](docs/usage.md).
 
+Для запуску агента в GitHub Copilot CLI див. [розділ «Запуск через GitHub Copilot CLI»](docs/usage.md#запуск-через-github-copilot-cli).
+
 Доступні команди: `/git-init`, `/create-project`, `/create-build`, `/create-actions`, `/check`, `/init`.
