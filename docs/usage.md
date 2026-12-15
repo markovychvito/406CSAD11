@@ -60,3 +60,19 @@ ci.bat
 ```
 
 Скрипт завершується ненульовим кодом, якщо Maven build/test, перевірка JAR або очікуваний вивід не проходять. Усі Maven-команди запускаються локальними скриптами, а не дублюються в GitHub Actions YAML.
+
+## Запуск через GitHub Copilot CLI
+
+Виконуй команди в PowerShell із кореня репозиторію. Оркестратор запускає повний `init` для проєкту `hello` у пакеті `ua.lpnu.ki406`:
+
+```powershell
+copilot --agent build-engineer -p 'Виконай init з .github/prompts/init.prompt.md для проєкту hello, пакет ua.lpnu.ki406' --allow-tool write --allow-tool 'shell(mvn:*)' --allow-tool 'shell(java:*)' --allow-tool 'shell(bash:*)' --allow-tool 'shell(cmd.exe:*)' --deny-tool 'shell(git push)' --deny-tool 'shell(git commit)' --deny-tool 'shell(rm)'
+```
+
+Для перевірки без внесення змін:
+
+```powershell
+copilot --agent build-engineer -p 'Виконай check з .github/prompts/check.prompt.md' --allow-tool write --allow-tool 'shell(mvn:*)' --allow-tool 'shell(java:*)' --allow-tool 'shell(bash:*)' --allow-tool 'shell(cmd.exe:*)' --deny-tool 'shell(git push)' --deny-tool 'shell(git commit)' --deny-tool 'shell(rm)'
+```
+
+`--allow-tool` дозволяє агенту редагувати файли та запускати необхідні команди збірки й перевірки. `--deny-tool` явно блокує `git push`, `git commit` і видалення через `rm`: агент сам не пушить, не комітить і не видаляє файли.

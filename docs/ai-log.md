@@ -30,3 +30,14 @@
 - **Навмисна поломка matrix:** зі списку `matrix.os` у `.github/workflows/ci.yml` було вилучено `windows-latest`. Повторна перевірка за командою `check` виявила, що матриця не містить рівно трьох необхідних ОС.
 - **Виправлення matrix:** повернено `windows-latest`; матриця містить рівно `ubuntu-latest`, `windows-latest` і `macos-latest`. Інші налаштування workflow не змінювалися.
 - **Виправлення запуску batch:** у `.github/prompts/check.prompt.md`, `.github/prompts/create-build.prompt.md` і `.github/skills/build-and-test/SKILL.md` команду `cmd.exe /c ci.bat` замінено на `cmd.exe /c .\ci.bat`, щоб PowerShell передавав cmd явний шлях до файлу.
+
+## Повторний запуск і документація CLI
+
+- **Повторний запуск `init`:** оркестратор `init` повторно запущено для проєкту `hello` у пакеті `ua.lpnu.ki406`. Запуск підтвердив ідемпотентність: змін у файлах не було.
+- **Документація CLI:** у `docs/usage.md` додано точні PowerShell-команди для запуску `init` і `check` через GitHub Copilot CLI з дозволами потрібних інструментів і заборонами для push, commit та видалення файлів; у `README.md` додано посилання на цей розділ.
+
+## Застарілі GitHub Actions
+
+- **Помилка:** workflow CI використовував `actions/checkout@v4`, `actions/setup-java@v4` і `actions/upload-artifact@v4`. Усі три job завершилися успішно на Ubuntu, Windows і macOS, але їхні анотації попереджали про застарілий Node.js 20; `setup-java@v4` також повідомляв про припинення оновлень.
+- **Причина:** модель згенерувала застарілі версії з навчальних даних.
+- **Виправлення:** `.github/workflows/ci.yml` оновлено до `actions/checkout@v7`, `actions/setup-java@v6` і `actions/upload-artifact@v7`. У `.github/skills/github-actions/SKILL.md` додано вимогу використовувати актуальні мажорні версії офіційних actions і перевіряти анотації job на попередження про застарілість.
