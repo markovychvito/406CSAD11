@@ -12,6 +12,6 @@ agent: build-engineer
 
 **Очікувані файли:** Оновлений `pom.xml`, `src/test/java/<package-path>/CalculatorTest.java`, `ci.sh`, `ci.bat`.
 
-**Перевірки:** `mvn -B clean verify`; існування `target/hello.jar`; виконання JAR і точний stdout `Hello World`; успішний локальний скрипт для доступної ОС.
+**Перевірки:** `mvn -B clean verify`; існування `target/hello.jar`; виконання JAR і точний stdout `Hello World`. Запусти CI-скрипти окремими простими командами `cmd.exe /c ci.bat` і `bash ci.sh` (bash — Git Bash); для кожної перевір код завершення та рядок `Build and JAR output verified.` у виводі. Якщо скрипт не вдалося запустити, етап провалений, а не пропущений.
 
 **Помилка:** Якщо передумова відсутня, тест/збірка/запуск не проходить, зупинись і назви конкретну помилку. Не переходь до створення workflow й не маскуй невдалий exit code.
